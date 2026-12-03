@@ -27,6 +27,10 @@ def validate(text):
         )
     if text.strip() == "":
         raise ValueError("entry must not be whitespace-only")
+    if "\n" in text:
+        raise ValueError("entry must be a single line: contains a newline character (\\n)")
+    if "\r" in text:
+        raise ValueError("entry must be a single line: contains a carriage return character (\\r)")
 
 
 def write_entry(path):
